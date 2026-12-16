@@ -1,0 +1,1279 @@
+% !TEX program = xelatex
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,superscriptaddress,floatfix,longbibliography]{revtex4-2}
+\usepackage{amsthm}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage[no-math]{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+  \usepackage[noOT1]{newtxmath}
+\fi
+\usepackage{microtype}
+\usepackage{graphicx,tikz}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{114F68}
+\definecolor{turq}{HTML}{167C78}
+\definecolor{amber}{HTML}{BE5E22}
+\usepackage[hidelinks,
+  pdfauthor={Ao-Xiang Liu, Xue-Hao Yu, and Cong-Feng Qiao},
+  pdftitle={Locking Two-Way Distillable Entanglement and the Secret Key Rate with One Classical Bit}]{hyperref}
+\usepackage{bookmark}
+\makeatletter
+% Keep the REVTeX heading styles with spacing suited to the two-column text.
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}{10pt plus 2pt minus 2pt}{5pt}%
+    {\normalfont\small\bfseries\centering}}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}{7pt plus 2pt minus 1pt}{3pt}%
+    {\normalfont\small\bfseries\centering}}
+\newcommand{\resultbookmark}[2]{%
+  \bookmark[level=2,dest=\@currentHref]{#1. #2}}
+\makeatother
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\newtheoremstyle{letterresult}
+  {5pt plus 1pt minus 1pt}{3pt plus 1pt minus 1pt}
+  {\normalfont}{}{\bfseries}{.}{0.45em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\itshape(#3)}}
+\theoremstyle{letterresult}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}\normalfont\noindent\textit{#1.}\enspace\ignorespaces
+}{\popQED\par\smallskip\ignorespacesafterend}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\KD}{K_{\mathrm D}}
+\newcommand{\ED}{D_{\leftrightarrow}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EC}{E_{\mathrm C}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Pj}{P}
+\newcommand{\Rj}{R}
+\newcommand{\Sop}{\widehat S}
+\newcommand{\Thatop}{\widehat T}
+\newcommand{\Q}{Q}
+\newcommand{\Eop}{\widehat E}
+\newcommand{\Fop}{\widehat F}
+\newcommand{\Wop}{\widehat W}
+\newcommand{\blockop}{\mathsf W}
+\newcommand{\Zop}{\widehat Z}
+\newcommand{\Xop}{\widehat X}
+\newcommand{\Uop}{\widehat U}
+\newcommand{\rate}{U_{k,\theta}}
+
+\newcommand{\paperTitle}{Locking Two-Way Distillable Entanglement and the Secret Key Rate with One Classical Bit}
+\newcommand{\journallink}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\preprintlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+% Short, unnumbered headings in the Letter. The supplement has numbered sections.
+\newcommand{\topic}[2]{\par\smallskip\pdfbookmark[1]{#1}{#2}%
+  \noindent\emph{#1.}---\ignorespaces}
+\begin{document}
+\title{\paperTitle}
+\author{Ao-Xiang Liu}
+\affiliation{School of Physical Sciences, University of Chinese Academy of Sciences, Beijing, China}
+\author{Xue-Hao Yu}
+\affiliation{School of Physical Sciences, University of Chinese Academy of Sciences, Beijing, China}
+\author{Cong-Feng Qiao}
+\email{qiaocf@ucas.ac.cn}
+\affiliation{School of Physical Sciences, University of Chinese Academy of Sciences, Beijing, China}
+\affiliation{ICTP-AP, University of Chinese Academy of Sciences, Beijing, China}
+\begin{abstract}
+We study how much entanglement and secret key can be lost when one party discards a single qubit of a bipartite quantum state. We show that discarding just one classical bit per copy can reduce both the two-way distillable entanglement and the distillable secret key rate by arbitrarily large amounts, demonstrating that both quantities are lockable.
+In our construction, this bit identifies which of two commuting mixed states was prepared. Taking their equal mixture lowers the entanglement cost by less than one ebit.
+Our approach reduces the problem of bounding the secret key rate to that of distinguishing a bipartite quantum state from white noise by local operations and classical communication (LOCC).
+We also prove that Alice and Bob can infer the discarded bit from a single copy by LOCC with an error vanishing as the local dimension grows, yet any such measurement that returns the post-measurement systems must induce an average trace-distance disturbance of at least one half in this limit.
+\end{abstract}
+\maketitle
+\setcounter{secnumdepth}{1}
+\pdfbookmark[0]{Main text}{maintext}
+% ---------- Main text ----------
+
+The gain in accessible information for a quantum ensemble can far exceed
+the number of bits supplied as classical side information. A single bit
+of classical communication can unlock an arbitrarily large amount of
+classical correlation in a bipartite quantum state~\cite{classlock}.
+This phenomenon, known as \emph{locking}, can occur even in separable
+states.
+A similar effect arises in the quantification of entanglement, where
+the loss upon discarding a single qubit depends on the measure.
+A measure is termed \emph{lockable} if this loss can be arbitrarily
+large~\cite{locking}. While entanglement of formation, entanglement
+cost, logarithmic negativity, one-way distillable
+entanglement~\cite{locking}, and squashed entanglement~\cite{winter}
+are all lockable, the relative entropy of entanglement can decrease
+by at most two bits~\cite{locking}.
+
+Of particular interest are two-way distillable entanglement and the secret key rate—the optimal asymptotic yields of singlets and secret bits, respectively, under local operations and two-way public classical communication (LOCC)~\cite{review}. With or without the qubit, Alice and Bob may exchange arbitrarily many messages, hence a loss under one-way communication may disappear once Bob can reply~\cite{purify,erasure}.
+Can discarding a single qubit still reduce either rate by an arbitrarily large amount?
+Known results leave this question open. The continuity bound for distillable entanglement~\cite{continuous} still allows a loss growing logarithmically with the local dimension, whereas flower states—which lock entanglement cost~\cite{locking,winter}—yield at most one singlet per copy even before any qubit is discarded~\cite{flower}. Conversely, large losses are ruled out in several restricted settings: leaking an extra classical bit to Eve reduces the key rate by at most one bit when Alice and Bob retain their systems~\cite{unify}, and discarding one of Alice's qubits incurs a bounded key loss for maximally correlated and irreducible private states~\cite{leakage}. More generally, either rate drops by at most twice the discarded qubit's entropy if the initial rate equals the reverse coherent information~\cite{titov} or the remaining state is separable~\cite{rubtsov}, while knowing which of two pure states was prepared unlocks at most one ebit—a bound Gour~\cite{gour} asked whether extends to mixed states.
+
+In this paper, we show that two-way distillable entanglement and the secret key rate can both be locked by the same classical bit. Our proof turns any successful key distillation protocol into an LOCC hypothesis test distinguishing the input state from white noise. For a given key rate to be achievable, there must exist a sequence of such tests accepting the state with probability tending to one, while the probability of accepting white noise decays with an exponent at least as large as the key rate.
+
+Suppose Alice knows which of two equally likely mixed states she shares with Bob. We construct examples in which either state can be reversibly converted by LOCC into the same number of singlets. Alice can tell Bob and even Eve which state they share without losing a single ebit or secret bit. Yet if she discards this one bit per copy, the secret key rate can fall arbitrarily far below the original singlet yield. Since each singlet yields one secret bit, both rates are locked. Remarkably, the entanglement cost decreases by less than one ebit.
+
+Alice and Bob can nevertheless infer the discarded bit by LOCC from a single copy with an error that vanishes as the local dimension grows. We show, however, that if the average disturbance tends to zero, they lose all advantage over random guessing.
+
+\topic{One-way and two-way distillation}{oneway}
+Consider the example of Ref.~\cite{locking}, in which Alice and Bob receive either $k$ Bell pairs or white noise with equal probability, with a classical flag telling Alice which occurred. With the flag, they can distill $k/2$ ebits per copy—matching the preparation cost. Without it, they share the mixture
+\begin{align}
+ \zeta_d=\tfrac12\Phi_d+\tfrac12\id_q/q\,,\label{eq:fixed}
+\end{align}
+where $d=2^k$, $q=d^2$, and $\Phi_d$ denotes the projector onto $d^{-1/2}\sum_{j=0}^{d-1}\ket{j,j}$. Because Alice could prepare the same marginal state with a second Bob—simply by sharing $\Phi_d$ with one of the two Bobs at random and leaving the other maximally mixed—this symmetric extension precludes one-way entanglement distillation from Alice to Bob.
+
+Suppose now that Alice and Bob measure $s$ of their pairs in the computational basis and compare outcomes. The results always agree for the first term in \cref{eq:fixed}, whereas they agree with probability $2^{-s}$ for the second; the parties keep the remaining $k-s$ pairs upon agreement. Setting $s=\lceil\log k\rceil$, the fraction of white noise among the accepted blocks is only $1/(2^s+1)$. By the hashing inequality~\cite{hash}, they can then distill $k/2-O(\log k)$ ebits per original copy (Sec.~\ref{sec:yield} of the Supplemental Material). Allowing feedback thus restores the leading-order distillation rate. Throughout, all logarithms are to base two.
+
+\topic{Locking with a classical bit}{state}
+In the above example the flag tells Alice whether she
+and Bob have any entanglement. We shall give them
+$k$ ebits in either case. What Alice knows is how to
+recover them.
+
+Bob's halves of the $k$ pairs undergo independent bit
+and phase flips, each with probability one half.
+To learn the error string $h$, Alice and Bob have a
+choice of two LOCC measurements on an auxiliary
+system. We call the outcomes the row and the column
+(\cref{fig:grid}).
+
+\begin{figure}[!b]
+\centering
+\begin{tikzpicture}[x=5.0mm,y=5.0mm]
+\foreach \panel/\lbl in {0/{Flag $0$},1/{Flag $1$},2/{Flag discarded}}{
+  \begin{scope}[shift={({6.15*\panel},0)}]
+    \node[font=\footnotesize] at (2,4.68) {\lbl};
+    \fill[ink!6] (0,0) rectangle (4,4);
+    \ifcase\panel
+      \fill[turq!55] (0,2) rectangle (4,3);
+    \or
+      \fill[amber!60] (1,0) rectangle (2,4);
+    \or
+      \fill[turq!28] (0,2) rectangle (4,3);
+      \fill[amber!30] (1,0) rectangle (2,4);
+      \fill[ink] (1,2) rectangle (2,3);
+      \node[text=white,inner sep=0pt,font=\scriptsize] at (1.5,2.5) {$1/4$};
+      \foreach \xx/\yy in {0/2,2/2,3/2,1/0,1/1,1/3}
+        {\node[inner sep=0pt,font=\scriptsize] at (\xx+.5,\yy+.5) {$1/8$};}
+    \fi
+    \draw[white,step=1,line width=.55pt] (0,0) grid (4,4);
+    \draw[ink!50,line width=.35pt] (0,0) rectangle (4,4);
+    \ifnum\panel=0
+      \node[left,inner sep=2pt] at (0,2.5) {\small $h$};
+    \fi
+    \ifnum\panel=1
+      \node[below,inner sep=2pt] at (1.5,0) {\small $h$};
+    \fi
+  \end{scope}}
+\end{tikzpicture}
+\caption{\label{fig:grid}For one Bell pair and fixed error $h$, each square
+represents a joint eigenspace. The right panel gives the
+probabilities after the bit is discarded. In the dark square
+both measurements identify $h$. Restricting the auxiliary
+state to this square for each $h$ gives $\tau$ in \cref{eq:tau}.}
+\end{figure}
+
+If Alice's bit is zero, the row gives $h$ and the
+column is uniformly random for each $h$. If it is one,
+the roles of the row and column are interchanged.
+The data and the auxiliary system each have a maximally
+mixed marginal.
+Only their correlations depend on the bit. Once
+Alice announces her bit, the parties measure the
+indicated observable and Bob can undo all the flips.
+It is immaterial that Eve learns the value of the bit
+at the same time as Bob.
+
+{\clubpenalty=10000
+Suppose now that the two observables could be measured
+jointly by LOCC. Even without Alice's bit, the two
+outcomes would leave at most two possible Pauli errors. Conditional on the
+outcomes, the joint entropy of the pairs would be at most
+one bit, while Bob's entropy would be $k$. Hence at least
+$k-1$ ebits could be distilled~\cite{hash}. We therefore
+require observables which commute and can each be
+measured by LOCC, but whose joint measurement requires a nonlocal
+operation. A familiar instance is provided by the
+parity and phase of a Bell pair~\cite{complementarity}.
+Either can be read out by comparing local measurements
+in the $Z$ or the $X$ basis, respectively. Reading both
+on a single pair would distinguish all four Bell states.\par}
+
+More explicitly, the $q$ errors are labeled by
+$h=(x,z)\in G=\F_2^{2k}$. We denote by $B_h$ the
+projector obtained from $\Phi_d$ by applying
+$\bigotimes_i\Xop^{x_i}\Zop^{z_i}$ on Bob's side.
+The row and column measurements have projections
+$\Pj_j$ and $\Rj_l$, respectively, on an auxiliary system
+of dimension $D$. Each measurement is made in a
+product basis by LOCC, followed by classical processing.
+All the projections commute, and we take
+\begin{align}
+ \tr\Pj_j=\tr\Rj_l=D/q \ ,\quad
+ \tr(\Pj_j\Rj_l)=D/q^2 \ .\label{eq:overlap}
+\end{align}
+Alice's flag $C$ is a fair bit independent of $h$. The
+states conditioned on its two values are
+\begin{align}
+ \sigma_0=\frac1D\sum_h B_h\otimes\Pj_h \ ,\quad
+ \sigma_1=\frac1D\sum_h B_h\otimes\Rj_h \ .\label{eq:conditional}
+\end{align}
+Here $A$ and $B$ include the respective shares of the
+auxiliary system. Before and after Alice discards $C$, the
+states are, respectively,
+\begin{align}
+ \Omega_{CAB}&=\tfrac12\sum_{b=0}^1\ket b\bra b_C\otimes\sigma_b \ ,\nonumber\\
+ \rho_{AB}&=\tr_C\Omega=\tfrac12(\sigma_0+\sigma_1) \ .\label{eq:branches}
+\end{align}
+
+To prepare $\Omega$ from $\Phi_d$, on the other hand, the
+parties can choose $b,h$ publicly, introduce the error
+and prepare a uniformly chosen product basis vector
+in the specified row or column. Thus $\Omega$ and $\Phi_d$
+are interconvertible by LOCC.
+
+Suppose Alice has discarded the bit and the parties
+always measure the row. For $\sigma_0$ they recover
+all $k$ pairs. For $\sigma_1$ every row occurs with
+probability $(q/D)\tr(\Pj_j\Rj_h)=1/q$ independently
+of the error. After correction and removal of the
+auxiliary system we have again precisely the state
+$\zeta_d$ of \cref{eq:fixed}. The same comparison of $s$
+pairs now has two uses. Taking $s=k$ identifies the
+value of $C$ with error $1/(2d)$, at the expense of all
+the pairs. Taking $s=\lceil\log k\rceil$ gives
+\begin{align}
+ \ED(\rho)\ge k/2-O(\log k) \ .\label{eq:lower}
+\end{align}
+Thus this particular protocol achieves half
+the flagged yield to leading order. Its performance
+does not bound the yield of a better protocol.
+
+Alice and Bob have by now discarded the auxiliary
+system. A protocol which keeps it need never make this
+choice. In particular, bounds on the information
+obtained about the ensemble~\cite{distinguish} do not
+exclude distillation of key without identifying $C$ or
+$h$. Even some bound entangled states yield secret
+key~\cite{boundkey,private}. We therefore seek an upper bound on
+the key rate valid for every protocol. Since each Bell
+pair yields one secret bit, this bound suffices for both rates.
+
+We denote the two-way distillable entanglement by
+$\ED$ and the distillable key by $\KD$. Both rates are
+per copy in the limit of vanishing error under two-way
+LOCC. Eve holds a purification of the input and receives
+all public messages. The parties initially share no
+other private resource.
+\begin{theorem}\label{thm:locking}%
+\resultbookmark{Theorem \thetheorem}{Locking by a classical bit}
+For any integer $k\ge1$ and $0<\theta<1/3$ there exist
+measurements satisfying \cref{eq:overlap} such that
+the states in \cref{eq:branches} obey
+\begin{align}
+ \ED(CA:B)_\Omega&=\KD(CA:B)_\Omega=k \ ,\label{eq:before}\\
+ \ED(A:B)_\rho&\le\KD(A:B)_\rho\le\rate \ ,\label{eq:after}
+\end{align}
+where
+\begin{align}
+ \rate=\frac{\frac13\log(3d^2+3d+1)+\log(1+1/d)}{1-\theta} \ .\label{eq:rate}
+\end{align}
+For fixed $\theta$ each party holds $O(k)$ qubits.
+\end{theorem}
+
+Thus discarding one bit reduces each rate by at least
+$k-\rate$. For example, at $k=100$ and $\theta=1/16$
+the bit can be guessed with error $2^{-101}$, yet at
+most $71.68$ secret bits per copy remain. Since
+$\rate/k\to2/[3(1-\theta)]$, any fraction smaller than
+one third can be locked for sufficiently small fixed
+$\theta$ and sufficiently large $k$.
+
+A fresh bit is chosen independently for each copy. Were
+the same bit used throughout, the parties could
+sacrifice a vanishing fraction of the copies to learn it
+(Sec.~\ref{sec:yield}). The state and the parameters $k,\theta$ are
+fixed throughout the distillation limit.
+
+\topic{A necessary condition on the outputs}{test}
+A key protocol need never distinguish
+$\sigma_0$ from $\sigma_1$. We examine instead an event in the
+output of any such protocol. We will bound its
+probability twice, first using secrecy and then using
+the structure of $\rho$.
+
+Agreement alone says little. Alice could always send
+Bob her string. But then anyone hearing their discussion
+would know which string to expect. To exclude such
+agreements, run the same protocol in thought on
+independent white noise $\omega^{\otimes n}$, where
+$\omega=\id_N/N$ and $N=qD$. This fixes a probability
+law against which we can check the two outputs.
+
+Write $X,Y$ for the keys, $M$ for the size of their
+alphabet and $T$ for the entire public record, including
+public randomness. On white noise, the two laboratories
+start in a product state. Given the preceding messages, the local map
+that produces the next message acts on the sender's
+factor alone. Thus the output law $P_0$
+on this input satisfies
+\begin{align}
+ P_0(x,y\mid T)=P_0(x\mid T)P_0(y\mid T) \ .\label{eq:factor}
+\end{align}
+Following the conditional independence test of Tyagi
+and Watanabe~\cite{tyagi}, consider the event
+\begin{align}
+ X=Y=x \ ,\qquad P_0(X=x\mid T)\le(n+1)/M \ .\label{eq:accept}
+\end{align}
+
+Group the terminal outcomes for which \cref{eq:accept}
+holds into one outcome with effect $\Q$. This grouping
+is only for the proof. Neither party has to reveal a key or identify the input.
+
+\begin{lemma}\label{lem:test}%
+\resultbookmark{Lemma \thelemma}{A necessary condition for key distillation}
+For any two-way key protocol on $\xi^{\otimes n}$ with
+trace distance error $\epsilon$ as in \cref{eq:security},
+the effect $\Q$ satisfies
+$0\le\Q\le\id$, $0\le\Q^\Gamma\le\id$, and
+\begin{align}
+ p&=\tr(\Q\xi^{\otimes n})\ge1-\epsilon-1/(n+1) \ ,\nonumber\\
+ t&=\tr(\Q\omega^{\otimes n})\le(n+1)/M \ .\label{eq:test}
+\end{align}
+Here $\omega$ is the completely mixed state on the
+input space and $\Gamma$ transposes all of Bob's input systems.
+\end{lemma}
+\begin{proof}
+For each $T$, fewer than $M/(n+1)$ values violate
+the threshold. An ideal key is uniform given $T$ and
+identical for both parties. Contractivity of trace
+distance gives the bound on $p$. On white noise, fix
+$T$ and Bob's output $y$. By \cref{eq:factor}, Alice
+matches $y$ with probability $P_0(X=y\mid T)$. We
+reject if this exceeds the threshold. This proves the
+bound on $t$. Acceptance and rejection are both LOCC
+outcomes, so both effects have positive partial transpose
+(PPT)~\cite{hiding}. See Sec.~\ref{sec:security} for the
+treatment of arbitrarily many rounds.
+\end{proof}
+
+Thus a key of $nR$ bits requires $t\le(n+1)2^{-nR}$
+while $p$ tends to one for vanishing error. To rule out the rate $R$ we
+need only show that no PPT test can meet both
+requirements. The rate at which $t$ vanishes matters
+here, even if the two inputs are distinguishable with
+vanishing error~\cite{cheng}.
+
+For example, $\Phi_d^\Gamma$ is the swap divided
+by $d$. Moving the transpose to the test as in
+PPT distillation~\cite{rains,pptdist} gives
+$p\le d^{-n}\tr\Q=d^nt$ for $\xi=\Phi_d$.
+Hence at most $k$ secret bits per copy can be distilled.
+Measuring in the Schmidt basis attains $k$. The LOCC
+equivalence of $\Omega$ and $\Phi_d$ proves \cref{eq:before}.
+
+\topic{The intersection of a row and a column}{comparison}
+For $\rho$ the same calculation still gives $p\le d^nt$.
+Indeed $|B_h^\Gamma|=\id_q/d$, and conjugating Bob's
+vectors in either product basis preserves orthonormality.
+Consequently
+\begin{align}
+ -d\omega\le\rho^\Gamma\le d\omega \ .\label{eq:rhoorder}
+\end{align}
+This estimate holds for each branch separately. It
+cannot detect the loss of the flag.
+
+To improve it, fix the error $h$ in \cref{fig:grid}.
+The probability of row $j$ is
+$\tfrac12\delta_{jh}+\tfrac1{2q}$, and the column has
+the same law. To cancel the peak at $h$ in both
+distributions, double $\rho$ and subtract the state
+concentrated at their intersection,
+\begin{align}
+ \tau=\frac qD\sum_h B_h\otimes\Pj_h\Rj_h \ .\label{eq:tau}
+\end{align}
+The projections commute and \cref{eq:overlap} gives
+$\tr\tau=1$. In $2\rho-\tau$ the row and column marginals are
+uniform for each $h$. The joint weights may be
+negative. Only the correlations can depend on $h$. Expanding about $\id/q$ gives
+\begin{align}
+ (2\rho-\tau)^\Gamma&=\omega-\Eop \ ,\label{eq:relation}\\
+ \Eop&=\frac qD\sum_h B_h^\Gamma\otimes
+ [(\Pj_h-\id/q)(\Rj_h-\id/q)]^\Gamma \ .\nonumber
+\end{align}
+For a single copy, $2p=\tr(\Q\tau)+t-\tr(\Q^\Gamma\Eop)$.
+Thus $2p\le1+t+\norm{\Eop}_1$. If the remainder is
+small, any test accepting $\rho$ almost certainly
+must also accept white noise with high probability.
+
+For many copies we will use the following two estimates
+on the same positive operator $\Fop$. We give the
+measurements that realize them below. With $c=d(q-1)^2\le d^5$,
+\begin{align}
+ -\Fop\le\Eop\le\Fop \ ,\quad
+ \tr\Fop\le c\,d^{-6/\theta} \ ,\quad
+ \norm{\Fop^\Gamma}_\infty\le c/N \ .\label{eq:error}
+\end{align}
+The first norm estimate controls the error. The second
+will let us keep track of the exponentially small $t$.
+
+\topic{A bound on the input to any protocol}{manycopies}
+The single-copy estimate cannot simply be multiplied.
+A single effect $\Q$ may act on all $n$ copies. We
+therefore approximate the input $\rho^{\otimes n}$
+itself, before considering any protocol. Set
+\begin{align*}
+ H=\omega+\Fop \ ,\qquad g=3d^2+3d+1 \ .
+\end{align*}
+\begin{lemma}\label{lem:approx}%
+\resultbookmark{Lemma \thelemma}{Approximation of the input}
+Suppose \cref{eq:rhoorder,eq:relation,eq:error} hold.
+Fix an integer $\ell$ between $0$ and $n$, and let
+$b$ be the probability of at most $\ell$ successes in
+$n$ independent trials of success probability $1/3$.
+There is a Hermitian operator $Z_\ell$ such that
+\begin{align}
+ \norm{Z_\ell-b\rho^{\otimes n}}_1 &\le1-b \ ,\label{eq:approx}\\
+ -g^\ell H^{\otimes n}\le Z_\ell^\Gamma &\le g^\ell H^{\otimes n} \ .\label{eq:cut}
+\end{align}
+\end{lemma}
+
+Take $\ell=\lfloor an\rfloor$ with $1/3<a<1$. Then
+$b\to1$, so $Z_\ell$ approximates the entire input in
+trace norm. The factor in \cref{eq:cut} contributes $a\log g$
+bits per copy in the limit. Letting $a$ approach $1/3$ and using
+$\log g=2k+O(1)$ explains the coefficient $2/3$.
+The probability $1/3$ comes from the relative
+coefficients of $\rho$ and $\tau$.
+
+\begin{proof}
+We place $\rho$ and $(2\rho-\tau)/3$ on the diagonal
+of the same matrix in two different bases. Choose
+orthonormal vectors
+\begin{align*}
+ \ket u=\frac{\sqrt2\ket0+\ket1}{\sqrt3}\ ,\qquad
+ \ket v=\frac{\ket0-\sqrt2\ket1}{\sqrt3}
+\end{align*}
+and put $U=\ket u\bra u$, $V=\ket v\bra v$. Form the
+block matrix
+\begin{align}
+ \blockop{}&=U\otimes\rho-V\otimes\tau \nonumber\\
+  &=\frac13\begin{pmatrix}
+   2\rho-\tau & \sqrt2(\rho+\tau)\\
+   \sqrt2(\rho+\tau)&\rho-2\tau
+   \end{pmatrix} .\label{eq:rotate}
+\end{align}
+This index is used only in the proof.
+The squared amplitudes of $\ket u$ are in the ratio
+$2:1$ to give the desired upper left block.
+
+The matrix element along $\ket u^{\otimes n}$ would
+give $\rho^{\otimes n}$ exactly, but would include
+strings with many ones. To control their contribution
+after partial transposition, project $\ket u^{\otimes n}$ onto the span of the
+$0,1$ strings with at most $\ell$ ones and normalize
+the result to obtain $\ket w$. Define
+\begin{align}
+ Z_\ell=\bra w \blockop{}^{\otimes n}\ket w \ ,\label{eq:compression}
+\end{align}
+where the matrix element is taken only over the
+indices. In the $u,v$ basis, $\blockop{}^{\otimes n}$ is
+diagonal in these indices. Each block is a product
+of $\rho$'s and $\tau$'s with an overall sign. The
+weight of the all-$u$ block is
+$|\langle u^{\otimes n}|w\rangle|^2=b$, since a one has
+probability $1/3$ at each site. All other blocks have
+trace norm one and their weights sum to $1-b$.
+This proves \cref{eq:approx}.
+
+In the $0,1$ basis we have, for $L=\operatorname{diag}(1,g)$,
+\begin{align}
+ -L\otimes H\le \blockop{}^\Gamma\le L\otimes H \ .\label{eq:order}
+\end{align}
+Indeed, with $A=U-2V$, \cref{eq:relation} gives
+$\blockop{}^\Gamma=A\otimes\rho^\Gamma+V\otimes(\omega-\Eop)$.
+The second term is bounded in both signs by $V\otimes H$.
+For the first, use $\pm\rho^\Gamma\le dH$ and
+$L-V\pm dA\ge0$. These last two matrices have
+upper left entry $2/3$ and determinants $0$ and $4d$
+(Sec.~\ref{sec:many}). The two-sided bound extends to
+tensor powers by averaging products with matching
+or opposite signs (Sec.~\ref{sec:security}). Every string in
+$\ket w$ carries an eigenvalue of $L^{\otimes n}$
+at most $g^\ell$. Taking the same matrix element as
+in \cref{eq:compression} proves \cref{eq:cut}.
+\end{proof}
+
+\topic{The bound on the key length}{keybound}
+Apply \cref{lem:approx} to the event in \cref{eq:accept}
+for any protocol. Its probability on the true input
+satisfies
+\begin{align}
+ bp&\le 1-b+\tr(\Q Z_\ell) \nonumber\\
+   &\le 1-b+g^\ell\tr(\Q^\Gamma H^{\otimes n}) \ .\label{eq:joint}
+\end{align}
+The first line uses $0\le\Q\le\id$, the second
+$\Q^\Gamma\ge0$. The only step left is to compare the
+last trace with the probability $t$ on white noise.
+
+A term in the expansion of $H^{\otimes n}$ with
+$\Fop$ on $j$ sites and $\omega$ elsewhere contributes
+at most $(c\,d^{-6/\theta})^j$ since $\Q^\Gamma\le\id$.
+Moving the transpose back gives the bound $tc^j$,
+since $\tr\Q=N^nt$. The weighted geometric mean
+$(c\,d^{-6/\theta})^{j\theta}(tc^j)^{1-\theta}$ is at
+most $t^{1-\theta}d^{-j}$ by \cref{eq:error}. Summing
+over sites gives
+\begin{align}
+ \tr(\Q^\Gamma H^{\otimes n})\le t^{1-\theta}(1+1/d)^n \ .\label{eq:interpolate}
+\end{align}
+Together with \cref{lem:test}, this gives
+\begin{align}
+ b\left(1-\epsilon-\frac1{n+1}\right)
+ \le 1-b+ g^\ell(1+1/d)^n\left(\frac{n+1}{M}\right)^{1-\theta} .
+ \label{eq:converse}
+\end{align}
+Suppose the rate exceeds $\rate$. Choose $R$ strictly
+between $\rate$ and $\liminf_n n^{-1}\log M$, and
+$a>1/3$ close enough to $1/3$ that
+\begin{align*}
+ a\log g+\log(1+1/d)<(1-\theta)R \ .
+\end{align*}
+Set $\ell=\lfloor an\rfloor$. Then $b\to1$ and
+$M\ge2^{nR}$ for all sufficiently large $n$. The
+right side of \cref{eq:converse} vanishes, forcing
+$\epsilon\to1$. This proves the upper bound subject to
+\cref{eq:overlap,eq:error}.
+
+\topic{Realizing the two measurements}{observables}
+We now construct the observables required by the
+proof. Only products of the centered row and column
+projections enter $\Eop$. We therefore seek two locally
+measurable observables whose product has small trace
+norm after partial transposition.
+For the parity and phase of a Bell pair the product
+is $-Y\otimes Y$, whose trace norm is unchanged by
+partial transposition. A swap of two qubits, however,
+becomes $2\Phi_2$, reducing its trace norm from
+four to two. We arrange that the product acts as a
+swap on one pair of qubits.
+
+Alice and Bob have three qubits each, with basis
+labels $a,b\in\F_2^3$. Adding the same binary string
+to both labels preserves their sum. Thus for binary
+$3\times3$ matrices $J$ the permutations
+\begin{align}
+ \Uop_J\ket{a,b}=\ket{a+J(a+b),\,b+J(a+b)} \label{eq:uj}
+\end{align}
+satisfy $\Uop_J\Uop_K=\Uop_{J+K}$. For $J=I$,
+\cref{eq:uj} interchanges $a$ and $b$. To interchange
+just one pair of qubits, we split a cyclic shift into
+two parts,
+\begin{align}
+ L_0z=(0,z_1,z_2) \ ,\quad L_1z=(z_3,0,0) \ .\label{eq:shift}
+\end{align}
+The two observables $\Sop=\Uop_{L_0}$ and
+$\Thatop=\Uop_{L_1}$ can each be measured by LOCC.
+To measure $\Thatop$, for instance, the parties measure
+their third qubits in the $Z$ basis. If the outcomes
+agree, $\Thatop$ has value $+1$. Otherwise $\Thatop$ acts as
+$X\otimes X$ on the first qubits, so the parties need
+only compare their $X$ outcomes. For $\Sop$, measuring
+the first qubits in the $Z$ basis and the third in the
+$X$ basis determines which Pauli observable, if any,
+to measure on the middle qubits (Sec.~\ref{sec:local}).
+
+The product $\Wop=\Uop_{L_0+L_1}$ acts as a swap
+on the line spanned by $(1,1,1)$, which the shift fixes. On the
+complementary even-parity plane the permutation
+remains unitary under partial transposition
+(Sec.~\ref{sec:local}). Consequently
+\begin{align}
+ \frac{\norm{\Wop^\Gamma}_1}{64}=\frac12 \ ,\quad
+ \norm{(|\Wop^\Gamma|)^\Gamma}_\infty=1 \ .\label{eq:swap}
+\end{align}
+Here $|L|=\sqrt{L^\dagger L}$ and the subscripts $1$
+and $\infty$ denote trace and operator norms.
+
+To pass from two outcomes to $q$, recall that each
+row or column is labeled by a string of $2k$ bits.
+Its parities are binary observables. Denote the row
+and column parities by $\Sop_u$ and $\Thatop_v$,
+respectively. Fourier inversion with
+$\chi_h(u)=(-1)^{h\cdot u}$ gives
+\begin{align}
+ \Pj_h=\frac1q\sum_u\chi_h(u)\Sop_u \ ,\quad
+ \Rj_h=\frac1q\sum_v\chi_h(v)\Thatop_v \ .\label{eq:pr}
+\end{align}
+Subtracting $\id/q$ in \cref{eq:relation} leaves only
+products $\Sop_u\Thatop_v$ with $u,v\ne0$. Each time both
+parities act on the same six-qubit block, \cref{eq:swap}
+halves the normalized trace norm after partial
+transposition. We take $m=\lceil32k/\theta\rceil$ blocks and
+give Alice two additional $q$-dimensional registers. With
+$\Zop(u)\ket h=\chi_h(u)\ket h$, we choose
+\begin{align}
+ \Sop_u&=\Zop(u)\otimes\id_q\otimes\bigotimes_i\Sop^{f_i(u)} \ ,\nonumber\\
+ \Thatop_v&=\id_q\otimes\Zop(v)\otimes\bigotimes_i\Thatop^{g_i(v)}
+ \ .\label{eq:rep}
+\end{align}
+Here $f_i,g_i$ are binary linear forms. Measuring
+the first register in the computational basis and
+$\Sop$ on each block gives all row parities. The column
+is read similarly. The extra registers ensure
+\cref{eq:overlap} with $D=q^2 64^m$.
+
+For each $u,v\ne0$, let $w(u,v)$ count the blocks
+where $f_i(u)=g_i(v)=1$. On these blocks the product
+is $\Wop$. All other blocks remain unitary under
+partial transposition. Thus
+$\widehat V_{uv}=(\Sop_u\Thatop_v)^\Gamma$ satisfies
+\begin{align}
+ D^{-1}\norm{\widehat V_{uv}}_1=2^{-w(u,v)} \ ,\quad
+ \norm{(|\widehat V_{uv}|)^\Gamma}_\infty=1 \ .\label{eq:parities}
+\end{align}
+There are $q(q-1)^2$ terms in the expansion of
+$\Eop$, one for each $h$ and nonzero $u,v$. Let $\Fop$ be
+the sum of their operator absolute values. Then
+$-\Fop\le\Eop\le\Fop$ and $\norm{\Fop^\Gamma}_\infty\le c/N$
+for every choice of forms (Sec.~\ref{sec:local}).
+For independent uniform forms, each block contributes
+to $w(u,v)$ with probability $1/4$ for fixed nonzero
+$u,v$. Hence
+\begin{align*}
+ \mathbb E\tr\Fop=c(7/8)^m\le c\,d^{-6/\theta} .
+\end{align*}
+Fix a realization with trace at most this mean, once
+for all $n$. This proves \cref{eq:error} and completes
+the proof of \cref{thm:locking}.\hfill$\square$
+
+\topic{Entanglement cost after erasure}{cost}
+For these states, discarding the flag reduces the cost
+of preparation by less than one ebit. In terms of the relative entropy of
+entanglement $\ER$, we obtain
+\begin{align}
+ k-1+1/q\le\ER^\infty(\rho)\le\EC(\rho)\le k \ ,\label{eq:costmain}
+\end{align}
+where $\ER^\infty$ denotes the regularized relative
+entropy of entanglement and $\EC$ the entanglement cost.
+
+To see this, consider any string of $n$ flags. For
+each such string the corresponding state can be
+converted into $nk$ Bell pairs. Its relative entropy
+with respect to any separable state is thus at least
+$nk$. On mixing, the average relative entropy to the
+\emph{same} separable state decreases by the entropy of
+mixing~\cite{locking}. The two projectors $D\sigma_b$ have
+rank $D$ and their intersection has dimension $D/q$.
+Hence the increase in entropy is $1-1/q$ per copy
+(Sec.~\ref{sec:costsupp}). Minimizing over separable states
+and using $\ER^\infty\le\EC$~\cite{vre,donald} gives
+\cref{eq:costmain}. The mixture therefore costs almost
+as much to prepare as either constituent. Even a key rate of $k-1$ would be
+consistent with $\KD\le\ER^\infty$~\cite{private}.
+
+\topic{Distinguishing the two states}{disturbance}
+A joint measurement in a common eigenbasis of
+$\sigma_0$ and $\sigma_1$ identifies the flag with error
+$1/(2q)$ and leaves both states invariant on average
+(Sec.~\ref{sec:costsupp}). A local measurement can
+also be accurate. We now bound its disturbance
+directly on one copy.
+
+Let $\{\mathcal M_0,\mathcal M_1\}$ be a two-way LOCC
+instrument returning the systems and a guess for the
+bit, with average error probability $p_{\rm err}$.
+For $\mathcal M=\mathcal M_0+\mathcal M_1$ set
+\begin{align}
+ \delta=\frac14\sum_{b=0}^1\norm{\mathcal M(\sigma_b)-\sigma_b}_1 .
+ \label{eq:dist}
+\end{align}
+\begin{proposition}\label{prop:disturbance}%
+\resultbookmark{Proposition \theproposition}{Error probability and disturbance}
+For the construction above and $\eta=\norm{\Eop}_1$,
+\begin{align}
+ p_{\rm err}+\delta\ge\frac12-\frac{1+\eta}{2d} \ ,\qquad
+ \eta\le c\,d^{-6/\theta} .\label{eq:trade}
+\end{align}
+\end{proposition}
+\begin{proof}
+After guessing $j$, apply the corresponding decoder
+$\mathcal D_j$. Write $\Lambda=\sum_j\mathcal D_j\circ\mathcal M_j$
+and $T_*=\Lambda^\dagger(\Phi_d)$. Since the correct
+decoder has unit fidelity on $\sigma_b$, the singlet
+fraction satisfies
+\begin{align}
+ F=\tr(T_*\rho)
+ &\ge \tfrac12\sum_b\tr[\Phi_d\mathcal D_b(\mathcal M(\sigma_b))]
+ -p_{\rm err}\nonumber\\
+ &\ge1-\delta-p_{\rm err} .\label{eq:guessmain}
+\end{align}
+The map $\Gamma_{\rm out}\Lambda\Gamma_{\rm in}$ is a
+channel. Its adjoint is positive and unital, so
+$\norm{T_*^\Gamma}_\infty\le1/d$~\cite{rains}. By
+\cref{eq:relation},
+\begin{align}
+ 2F=\tr(T_*\tau)+\tr[T_*^\Gamma(\omega-\Eop)]
+ \le1+(1+\eta)/d .\label{eq:onecopyF}
+\end{align}
+Taking traces on the positive and negative subspaces
+of $\Eop$ in \cref{eq:error} gives $\eta\le\tr\Fop$.
+\end{proof}
+
+A random guess that leaves the input alone attains
+$p_{\rm err}+\delta=1/2$. Thus the limiting lower bound
+is tight for the sum. The comparison of all $k$ pairs
+has error $1/(2d)$. Its two effects commute with
+both conditional states, so the corresponding
+L\"uders instrument has zero disturbance. It would
+create entanglement from a product input and so
+cannot be LOCC for any $k\ge1$, although its two
+effects can be measured locally with communication
+(Sec.~\ref{sec:gentlesupp}).
+
+\topic{Discarding the result of a measurement}{discarding}
+In the first example of Ref.~\cite{locking} a measurement
+of one qubit, with the result ignored, leaves a
+separable state. Here Alice may measure $C$ in the
+basis $\{\ket0,\ket1\}$ without changing the state
+at all. She may even tell Bob and Eve simultaneously
+what she has found and still recover all $k$ Bell
+pairs with Bob. If, however, she discards the record
+before either party has used it and keeps no copy,
+both rates can decrease by an arbitrarily large amount.
+
+For an ensemble of pure states the loss of distillable
+entanglement cannot exceed the entropy of the
+discarded label~\cite{gour}. Our two mixed states have
+equal distillable entanglement and the entropy of
+their label is one. Thus no such bound holds for
+mixed states. Moreover, by \cref{eq:costmain} almost
+all the entanglement is still needed to prepare the
+mixture, even though $\EC(\rho)-\KD(\rho)$ grows
+without bound.
+
+For fixed $\theta$, the remaining rates satisfy
+\begin{align*}
+ \frac{k}{2}-O(\log k)\le\ED(\rho)\le\KD(\rho)
+ \le\frac{2k}{3(1-\theta)}+O(1) \ .
+\end{align*}
+The lower bound comes from measuring the row on
+every copy. It remains open whether collective operations on
+many copies can improve the coefficient $1/2$ and
+whether the mixture yields more secret bits than
+Bell pairs.
+
+\clearpage
+
+% ---------- References ----------
+\begin{thebibliography}{99}
+% All references are included here. Skip REVTeX's automatic search for a second bibliography.
+\makeatletter
+\let\auto@bib@innerbib\@empty
+\makeatother
+
+\bibitem{classlock}
+D.~P. DiVincenzo, M.~Horodecki, D.~W. Leung, J.~A. Smolin, and B.~M. Terhal,
+Locking classical correlations in quantum states,
+\journallink{10.1103/PhysRevLett.92.067902}{Phys.\ Rev.\ Lett.\ \textbf{92}, 067902 (2004)}.
+
+\bibitem{locking}
+K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim,
+Locking entanglement with a single qubit,
+\journallink{10.1103/PhysRevLett.94.200501}{Phys.\ Rev.\ Lett.\ \textbf{94}, 200501 (2005)}.
+
+\bibitem{winter}
+M.~Christandl and A.~Winter,
+Uncertainty, monogamy, and locking of quantum correlations,
+\journallink{10.1109/TIT.2005.853338}{IEEE Trans.\ Inf.\ Theory \textbf{51}, 3159 (2005)}.
+
+\bibitem{review}
+R.~Horodecki, P.~Horodecki, M.~Horodecki, and K. Horodecki,
+Quantum entanglement,
+\journallink{10.1103/RevModPhys.81.865}{Rev.\ Mod.\ Phys.\ \textbf{81}, 865 (2009)}.
+
+\bibitem{purify}
+C.~H. Bennett, G.~Brassard, S.~Popescu, B.~Schumacher,
+J.~A. Smolin, and W.~K. Wootters,
+Purification of noisy entanglement and faithful teleportation via noisy channels,
+\journallink{10.1103/PhysRevLett.76.722}{Phys.\ Rev.\ Lett.\ \textbf{76}, 722 (1996)}.
+
+\bibitem{erasure}
+C.~H. Bennett, D.~P. DiVincenzo, and J.~A. Smolin,
+Capacities of quantum erasure channels,
+\journallink{10.1103/PhysRevLett.78.3217}{Phys.\ Rev.\ Lett.\ \textbf{78}, 3217 (1997)}.
+
+\bibitem{continuous}
+L.~Schmitt and D.~Sutter, Distillable entanglement is continuous,
+\preprintlink{2610.35722} (2026).
+
+\bibitem{flower}
+S.~Sen and L.~Lami, Entanglement of flower states, preprint
+\preprintlink{2608.02587} (2026).
+
+\bibitem{unify}
+M.~Christandl, A.~Ekert, M.~Horodecki, P.~Horodecki, J.~Oppenheim,
+and R.~Renner, Unifying classical and quantum key distillation,
+in \emph{Theory of Cryptography}, LNCS Vol.~4392 (Springer, Berlin, 2007),
+p.~455. See Sec.~V of \preprintlink{quant-ph/0608199}.
+
+\bibitem{leakage}
+K.~Horodecki, M.~Studzi\'nski, R.~P. Kostecki, O.~Sakarya, and D.~Yang,
+Upper bounds on the leakage of private data and an operational approach
+to Markovianity,
+\journallink{10.1103/PhysRevA.104.052422}{Phys.\ Rev.\ A \textbf{104}, 052422 (2021)}.
+
+\bibitem{titov}
+D.~Titov, Exact loss of distillable entanglement and key under a local
+shield channel, \href{https://github.com/DTitovAI/physics-commons-266-677/blob/10497bf987a4c2a4091d93de1c7aa7b820e84604/pc-266/README.md}{Physics Commons PC-266, GitHub research note} (3 December 2026).
+
+\bibitem{rubtsov}
+G.~I. Rubtsov, Loss of distillable entanglement and secret key after
+discarding one qubit---Residual rank and a sharp bound for rank-two
+projections, \href{https://github.com/rgbeast/pc266-projection-bound/blob/1c7f98ab166c16f4c3157a918877e9958e1e9d7e/paper.pdf}{Physics Commons PC-266, GitHub research note} (14 December 2026).
+
+\bibitem{gour}
+G.~Gour,
+How many ebits can be unlocked with one classical bit?
+\journallink{10.1103/PhysRevA.75.054301}{Phys.\ Rev.\ A \textbf{75}, 054301 (2007)}.
+
+\bibitem{hash}
+I.~Devetak and A.~Winter,
+Distillation of secret key and entanglement from quantum states,
+\journallink{10.1098/rspa.2004.1372}{Proc.\ R.\ Soc.\ A \textbf{461}, 207 (2005)}.
+
+\bibitem{complementarity}
+J.~Oppenheim, K.~Horodecki, M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+Mutually exclusive aspects of information carried by physical systems:
+Complementarity between local and nonlocal information,
+\journallink{10.1103/PhysRevA.68.022307}{Phys.\ Rev.\ A \textbf{68}, 022307 (2003)}.
+
+\bibitem{distinguish}
+M.~Horodecki, J.~Oppenheim, A.~Sen(De), and U.~Sen,
+Distillation protocols: Output entanglement and local mutual information,
+\journallink{10.1103/PhysRevLett.93.170503}{Phys.\ Rev.\ Lett.\ \textbf{93}, 170503 (2004)}.
+
+\bibitem{boundkey}
+K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim,
+Secure key from bound entanglement,
+\journallink{10.1103/PhysRevLett.94.160502}{Phys.\ Rev.\ Lett.\ \textbf{94}, 160502 (2005)}.
+
+\bibitem{private}
+K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim,
+General paradigm for distilling classical key from quantum states,
+\journallink{10.1109/TIT.2008.2009798}{IEEE Trans.\ Inf.\ Theory \textbf{55}, 1898 (2009)}.
+
+\bibitem{tyagi}
+H.~Tyagi and S.~Watanabe,
+Converses for secret key agreement and secure computing,
+\journallink{10.1109/TIT.2015.2457926}{IEEE Trans.\ Inf.\ Theory \textbf{61}, 4809 (2015)}.
+
+\bibitem{hiding}
+D.~P. DiVincenzo, D.~W. Leung, and B.~M. Terhal,
+Quantum data hiding,
+\journallink{10.1109/18.985948}{IEEE Trans.\ Inf.\ Theory \textbf{48}, 580 (2002)}.
+
+\bibitem{cheng}
+H.-C. Cheng, A.~Winter, and N.~Yu, Discrimination of quantum states under locality constraints in the many-copy setting, \href{https://doi.org/10.1007/s00220-023-04836-0}{Commun. Math. Phys. \textbf{404}, 151 (2023)}.
+
+\bibitem{rains}
+E.~M. Rains, A semidefinite program for distillable entanglement,
+\journallink{10.1109/18.959270}{IEEE Trans.\ Inf.\ Theory \textbf{47}, 2921 (2001)}.
+
+\bibitem{pptdist}
+L.~Lami, On PPT entanglement distillation,
+\preprintlink{2610.12454} (2026).
+
+\bibitem{vre}
+V.~Vedral and M.~B. Plenio,
+Entanglement measures and purification procedures,
+\journallink{10.1103/PhysRevA.57.1619}{Phys.\ Rev.\ A \textbf{57}, 1619 (1998)}.
+
+\bibitem{donald}
+M.~J. Donald, M.~Horodecki, and O.~Rudolph,
+The uniqueness theorem for entanglement measures,
+\journallink{10.1063/1.1495917}{J.\ Math.\ Phys.\ \textbf{43}, 4252 (2002)}.
+
+\bibitem{faisal}
+I.~Faisal, Bound entanglement with negative partial transpose exists in
+every local dimension at least three, \preprintlink{2611.34921} (2026).
+
+\bibitem{zerokey}
+{\rightskip=0pt plus 1fil\relax V.~Blakaj, K.~Horodecki, S.~Poszwa, T.~Theurer, and M.~Winczewski,
+NPT states with zero distillable secret key, \preprintlink{2611.37775} (2026).\par}
+
+\bibitem{repeater}
+V.~Blakaj, T.~Theurer, and K.~Horodecki,
+Secret key cannot be repeated through jointly undistillable states,
+\preprintlink{2611.37916} (2026).
+
+\bibitem{bb84}
+A.~Mishra and A.~Senthilkumar, Resolution of the BB84 bound-secrecy problem
+and exact limits of classical key distillation, \preprintlink{2612.06566} (2026).
+
+\end{thebibliography}
+
+\onecolumngrid
+\clearpage
+% ---------- Supplemental Material ----------
+\renewcommand{\baselinestretch}{1.01}\normalsize
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\setcounter{lemma}{0}
+\setcounter{proposition}{0}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\theHlemma}{supp.\arabic{lemma}}
+\renewcommand{\theHproposition}{supp.\arabic{proposition}}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHequation}{supp.\arabic{equation}}
+\pdfbookmark[0]{Supplemental Material}{supplement}
+\begin{center}
+{\large\bfseries Supplemental Material\par}
+\smallskip
+{\bfseries \paperTitle\par}
+\smallskip
+Ao-Xiang Liu, Xue-Hao Yu, and Cong-Feng Qiao
+\end{center}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+
+\section{Recovery of Bell pairs}\label{sec:yield}
+\subsection*{The one-way example with feedback}
+With its flag the example in Ref.~\cite{locking} is
+\begin{align*}
+ \gamma_{CAB}=\tfrac12\ket0\bra0_C\otimes\Phi_d+
+ \tfrac12\ket1\bra1_C\otimes\id_q/q \ .
+\end{align*}
+The parties keep all copies for which $C=0$. Conversely, preparing the state requires Bell pairs only for those copies.
+The fraction of zeros converges to $1/2$, giving both entanglement cost and distillable entanglement $k/2$.
+The extension $\tfrac12\Phi_{AB}\otimes\id_{B'}/d+\tfrac12\Phi_{AB'}\otimes\id_B/d$, where both entangled
+states have Schmidt rank $d$, has marginal $\zeta_d$ on $AB$ and on $AB'$. In a one-way protocol Alice could
+send the same messages to both recipients, who could each run Bob's operations. The resulting two nearly maximally entangled
+states on the same output register of Alice would violate monogamy~\cite{erasure}.
+
+For an isotropic state $\lambda\Phi_d+(1-\lambda)\id_q/q$ with $0\le\lambda\le1$, the parties compare $s=\lceil\log k\rceil$ pairs and keep
+the other $k-s$ on agreement. The acceptance probability and the conditional weight of white noise are
+\begin{align}
+ p_{\rm keep}=\lambda+(1-\lambda)2^{-s},\qquad
+ \nu=\frac{(1-\lambda)2^{-s}}{p_{\rm keep}} \ . \label{eq:keep}
+\end{align}
+The retained state has marginal entropy $k-s$ and joint entropy
+at most $h_2(\nu)+2\nu(k-s)$, by the entropy bound for a mixture.
+Applying the hashing inequality~\cite{hash} to the successful copies
+gives a rate per original input of at least
+\begin{align}
+ p_{\rm keep}\big[(1-2\nu)(k-s)-h_2(\nu)\big]
+ \ge [\lambda-(1-\lambda)2^{-s}](k-s)-1 \ .\label{eq:hashing}
+\end{align}
+As the fraction of successes concentrates at $p_{\rm keep}$, the
+parties can use any slightly smaller fixed fraction and abort with
+vanishing probability if too few copies pass.
+Here $h_2$ denotes binary entropy. For $\lambda=1/2$ we have $\nu=1/(2^s+1)$ and obtain \cref{eq:lower}.
+
+\subsection*{Independent flags and a common flag}
+If the source used the same fair coin for all $n$ copies, discarding that single flag would give
+\begin{align*}
+ \tfrac12\sigma_0^{\otimes n}+\tfrac12\sigma_1^{\otimes n},
+ \qquad\text{whereas independent flags give}\qquad
+ \rho^{\otimes n}=\left(\tfrac12\sigma_0+\tfrac12\sigma_1\right)^{\otimes n} \ .
+\end{align*}
+For a common flag, Alice and Bob could sacrifice $r=\lceil\log n\rceil$ copies, applying the correction for the row outcome
+on each and comparing all $k$ pairs as in the main text. Guessing zero only if all comparisons agree gives
+error $d^{-r}/2$. The remaining $n-r$ copies yield $(n-r)k$ Bell pairs with vanishing error, or asymptotically
+$k$ ebits per copy. With independent flags, the outcomes on the sacrificed copies provide no information about the
+remaining flags.
+
+\section{Entanglement cost after discarding the flag}\label{sec:costsupp}
+
+The operators $D\sigma_0,D\sigma_1$ are commuting projections of rank $D$. Thus $S(\sigma_b)=\log D$
+and $S(CAB)_\Omega=1+\log D$. Since $CA$ is maximally mixed, $S(CA)_\Omega-S(CAB)_\Omega=k-3m<0$.
+
+By \cref{eq:overlap}, their ranges intersect in dimension $D/q$. The nonzero eigenvalues of $\rho$ are $1/D$ with multiplicity $D/q$
+and $1/(2D)$ with multiplicity $2D(1-1/q)$. A measurement in a joint eigenbasis preserves both states after the
+outcome is discarded. It identifies the branch outside their common range and
+gives equal posterior probabilities inside it. The resulting error
+is $1/(2q)$. The same spectrum gives
+\begin{align}
+ S(\rho)-\tfrac12[S(\sigma_0)+S(\sigma_1)]=1-1/q \ . \label{eq:entropy}
+\end{align}
+For each string $b^n$, the corresponding LOCC decoder maps
+$\sigma_{b^n}=\bigotimes_i\sigma_{b_i}$ to $\Phi_d^{\otimes n}$.
+For any separable state $\zeta_n$ across the two laboratories the
+decoded state remains separable and has overlap at most $d^{-n}$
+with this target. We use $D_{\rm rel}$ for quantum relative entropy.
+Data processing under the decoder and the binary projection onto the
+target gives
+$D_{\rm rel}(\sigma_{b^n}\Vert\zeta_n)\ge nk$.
+
+Expanding the relative entropies and using \cref{eq:entropy} gives
+\begin{align}
+ D_{\rm rel}(\rho^{\otimes n}\Vert\zeta_n)
+ =2^{-n}\sum_{b^n}D_{\rm rel}(\sigma_{b^n}\Vert\zeta_n)-n(1-1/q)
+ \ge n(k-1+1/q) \ .\label{eq:costproof}
+\end{align}
+If the support of $\zeta_n$ does not contain that of $\rho^{\otimes n}$, the left side is infinite. Minimizing over
+separable states, regularizing, and applying the cost bound~\cite{vre,donald} and the LOCC preparation of $\rho$ from $\Phi_d$ yields
+\begin{align}
+ k-1+1/q\le\ER^\infty(\rho)\le\EC(\rho)\le k \ .\label{eq:cost}
+\end{align}
+In particular, $\EC(\rho)-\KD(\rho)\ge k-1+1/q-\rate$.
+
+Replacing $C$ by an independent fair bit has the same effect on the rates as discarding $C$. Using the spectrum above, we find
+$\frac12\|\Omega-(\id_2/2)\otimes\rho\|_1=\frac14\|\sigma_0-\sigma_1\|_1=(1-1/q)/2$.
+This distance tends to $1/2$, consistent with asymptotic continuity of $\ED$~\cite{continuous}.
+
+\clearpage
+\section{Necessary conditions for secret key distillation}\label{sec:security}
+
+\subsection*{Security criterion}
+A protocol with key alphabet size $M$ produces a state $\eta_{XYTE}$. The register $T$ contains
+all public messages and public randomness, and $E$ includes the system purifying the input. We measure the error by
+\begin{align}
+ \epsilon=\frac12\left\|\eta_{XYTE}-
+ \frac1M\sum_{x=1}^M\ket{x,x}\bra{x,x}_{XY}\otimes\eta_{TE}\right\|_1 \ ,
+ \label{eq:security}
+\end{align}
+where $\eta_{TE}$ is the corresponding marginal. Tracing out $E$ gives a necessary condition on the
+distribution of $(X,Y,T)$. This suffices for an upper bound, although it cannot certify secrecy against Eve.
+
+Measuring the key registers of a private state gives a key independent of every extension, including the
+public record~\cite{private}. If the output is within trace distance $\alpha$ of a private state, Uhlmann's
+theorem gives an ideal extension within $\sqrt{2\alpha}$. Contractivity and replacement of its marginal by
+the actual one give $\epsilon\le2\sqrt{2\alpha}$. In particular $\ED\le\KD$.
+
+For related results on NPT states with zero key and on key repeaters, see Refs.~\cite{faisal,zerokey,repeater}.
+The private-state test in Ref.~\cite{zerokey} may act jointly on both laboratories. The event in
+\cref{lem:test} involves only classical outputs.
+
+\subsection*{Conditional independence given the public transcript}
+The classical argument~\cite{tyagi,bb84} extends to local quantum memories. For any public history the
+two laboratories remain in a product state on the reference input. Indeed the map for each message
+acts on the sender alone, even after summing over private outcomes. Induction gives \cref{eq:factor}.
+The transcript includes public stopping decisions and public randomness, since both parties could copy
+a public coin into their keys.
+
+For a threshold $L>1$ the accepted values form the set $A(t_0)=\{x:P_0(X=x\mid T=t_0)\le L/M\}$. Since the reference input has full rank, any set of
+transcripts of zero reference probability also has zero probability on the source. For almost every $t_0$,
+\begin{align}
+ \frac{|A(t_0)|}{M}&\ge1-\frac1L \ ,&
+ P_0(\mathrm{accept}\mid t_0)
+ &=\sum_{x\in A(t_0)}P_0(X=x\mid t_0)P_0(Y=x\mid t_0)
+ \le L/M \ .\label{eq:threshold}
+\end{align}
+Average the first inequality over the actual transcript distribution and the second over the reference
+distribution. The distributions need not be close. For $L=n+1$ this proves \cref{eq:test}.
+Both test outcomes have separable effects. In particular, rejection gives $\Q^\Gamma\le\id$ in \cref{eq:interpolate}.
+
+\subsection*{Number of rounds and abort probability}
+There is no uniform round bound. At fixed $n$ truncate an almost surely terminating protocol, rejecting
+on timeout. The acceptance loss on the source is at most its timeout probability. Completed histories keep
+their conditional laws, even if termination on white noise is not certain. Taking a limit in the compact
+set $\{\Q:0\le\Q\le\id,\ 0\le\Q^\Gamma\le\id\}$ proves \cref{eq:test}.
+For public abort probability $\beta$ and conditional error $\epsilon_{\rm pass}$, rejection on abort gives
+$p\ge(1-\beta)(1-\epsilon_{\rm pass}-1/L)$. Rates are per input with vanishing failure probability.
+
+Classical protocol approximations must include $T$. A change of $\delta$ in total variation for $(X,Y,T)$
+changes the distance to the corresponding ideal law by at most $2\delta$. For the private-state definition,
+closure of finite-round LOCC also suffices. Approximate the entire output including the shield within $1/n$
+at block length $n$, then use the extension argument above for the approximant's own public record.
+
+\subsection*{Bounds on a collective test}
+When $B_i\pm A_i\ge0$ for both signs, $B_1\otimes B_2\pm A_1\otimes A_2$ is the average of
+$(B_1+A_1)\otimes(B_2\pm A_2)$ and $(B_1-A_1)\otimes(B_2\mp A_2)$, both positive.
+Induction gives $\pm\bigotimes_i A_i\le\bigotimes_i B_i$.
+Apply this before taking the matrix element in \cref{eq:compression}.
+We transpose all of Bob's inputs together. No positivity under transposing only a proper subset is assumed.
+
+\subsection*{Side information and loss of a subsystem}
+If the parties keep their inputs, giving Eve a system $E'$ reduces the key rate by at most
+$2S(E')$, or $S(E')$ for classical $E'$~\cite{unify}. Here announcing $C$ publicly permits full recovery.
+Losing $C$ deprives the parties of the choice of measurement it specifies.
+
+For an irreducible private state, the loss of distillable key when Alice loses a subsystem $a$ is at most
+$2S(a)$~\cite{leakage}. A related bound assumes that the initial rate equals the reverse coherent information~\cite{titov}.
+For $\Omega$ both rates are $k$, whereas $S(CA)_\Omega-S(CAB)_\Omega=k-3m<0$ (Sec.~\ref{sec:costsupp}).
+
+\clearpage
+\section{Local measurements and partial transposition}\label{sec:local}
+
+\subsection*{Implementation of the two measurements}
+\begin{proof}[Proof of \cref{eq:swap}]
+For $\Sop$, Alice and Bob measure their first qubits in the $\Zop$ basis and their third qubits in the $\Xop$ basis.
+The respective parities are denoted by $u,r\in\F_2$, with eigenvalue $-1$ encoded as $1$. By \cref{eq:shift}, both
+middle qubits flip by $u$ and the shifts of the third qubits contribute the phase $(-1)^{r(a_2+b_2)}$.
+On the middle qubits the conditional action is therefore
+\begin{align*}
+  (\Xop^u\Zop^r)_A\otimes(\Xop^u\Zop^r)_B  \ .
+\end{align*}
+Each party measures in an eigenbasis of $\Xop^u\Zop^r$ and the product of the eigenvalues gives the sign of
+$\Sop$. When $u=r=1$, this is a measurement in the Pauli $Y$ basis, with the two outcomes assigned the eigenvalues
+$\pm i$ of $\Xop\Zop$. For $\Thatop$, the parties first measure the third qubits in the $\Zop$ basis. Even parity gives
+$+1$, whereas odd parity calls for measuring the first qubits in the $\Xop$ basis and multiplying the eigenvalues.
+In each case, any unused local degrees of freedom may be measured in a fixed basis to complete an orthonormal
+product basis. Conjugating Bob's vectors preserves orthonormality, and hence $\Sop^\Gamma$ and $\Thatop^\Gamma$ remain unitary.
+
+The product is $\Wop=\Uop_J$ with $J=L_0+L_1$. The cyclic shift $J$ preserves the line spanned by $(1,1,1)$ and the
+complementary even-parity plane $V$. Each party can implement this decomposition by a permutation of the local computational basis. On the line $\Wop$ swaps a pair of qubits. On $V$ the map $I+J$ is invertible, since the only fixed
+point of $J$ in $V$ is zero. For $a,b\in V$, the nonzero matrix elements after partial transposition have row
+$((I+J)a+Jb,b)$ and column $(a,Ja+(I+J)b)$. Each index determines $a,b$ uniquely. The operator on $V$
+therefore remains a permutation. The partial transpose of the swap is $2\Phi_2$, which gives
+$|\Wop^\Gamma|=2\Phi_2\otimes\id_{16}$ in these coordinates and proves \cref{eq:swap}.
+\end{proof}
+
+\subsection*{The row and column measurements}
+Linearity of $f_i$ implies $\Sop_u\Sop_{u'}=\Sop_{u+u'}$, and similarly for $\Thatop_v$.
+The two families commute. By orthogonality of the characters of $G$, the operators in
+\cref{eq:pr} define two commuting projective measurements.
+Alice's two extra registers ensure $\tr(\Sop_u\Thatop_v)=D\delta_{u0}\delta_{v0}$.
+Hence $\tr(\Pj_h\Rj_j)=D/q^2$, and summing over either index gives the ranks in \cref{eq:overlap}.
+Including the pairs and the flag, Alice has $5k+3m+1$ qubits and Bob has $k+3m$.
+
+\subsection*{The remainder after partial transposition}
+\begin{proof}[Proof of \cref{eq:error}]
+Removing the constant Fourier components in \cref{eq:pr} gives
+\begin{align*}
+ \Eop=\frac1N\sum_h\sum_{u\ne0,\,v\ne0}
+ \chi_h(u+v)B_h^\Gamma\otimes\widehat V_{uv} \ .
+\end{align*}
+Define $\Fop$ as the sum of the absolute values of the individual Hermitian summands, including $1/N$.
+Since $|B_h^\Gamma|=\id_q/d$, summing over $h$ gives
+\begin{align}
+ \tr\Fop=d\sum_{u,v\ne0}2^{-w(u,v)},\qquad
+ \norm{\Fop^\Gamma}_\infty\le\frac{q(q-1)^2}{dN}=\frac cN .\label{eq:forms}
+\end{align}
+For fixed $u,v\ne0$, independence across blocks gives
+$\mathbb E\,2^{-w(u,v)}=(3/4+1/8)^m$. Linearity of expectation suffices across different pairs.
+Since $(7/8)^{32}<2^{-6}$, some realization satisfies \cref{eq:error}. For this choice,
+$\sum_{u,v\ne0}2^{-w(u,v)}\le(q-1)^2d^{-6/\theta}<1$.
+In particular every nonzero pair has $w(u,v)\ge1$.
+\end{proof}
+
+\subsection*{Joint measurements}
+\begin{proposition}[Absence of a joint PPT measurement]\label{prop:ppt}%
+\resultbookmark{Proposition \theproposition}{Absence of a joint PPT measurement}
+No positive operator-valued measure (POVM) with positive partial
+transpose on every effect has both projective measurements in
+\cref{eq:pr} as its marginals.
+\end{proposition}
+\begin{proof}
+The absolute value
+$|\Wop^\Gamma|=2\Phi_2\otimes\id_{16}$ in the local coordinates
+used in \cref{eq:swap} has operator norm two. By tensor multiplicativity
+the operators $\widehat V_{uv}$ of \cref{eq:parities} satisfy
+\begin{align}
+ \norm{\widehat V_{uv}}_\infty=2^{w(u,v)} \ .\label{eq:spectral}
+\end{align}
+Any joint effect $\widehat H_{hj}$ for the two projective measurements
+is supported in the ranges of both $\Pj_h$ and $\Rj_j$, since it is
+bounded above by each. Multiplying the row sum by $\Rj_j$ gives
+$\widehat H_{hj}=\Pj_h\Rj_j$. If all joint effects were PPT, their
+partial transposes would sum to the identity and be positive. It would
+follow from \cref{eq:pr} that
+\begin{align}
+ -\id\le\sum_{h,j}\chi_h(u)\chi_j(v)\widehat H_{hj}^{\Gamma}
+ =(\Sop_u\Thatop_v)^\Gamma\le\id \ .\label{eq:signedppt}
+\end{align}
+For any nonzero $u,v$ this contradicts \cref{eq:forms,eq:spectral}.
+\end{proof}
+
+This excludes an exact joint measurement by LOCC. The bound in \cref{eq:converse} also applies to protocols
+that never attempt to identify the flag or the Pauli error.
+
+\clearpage
+\section{Details of the collective test bound}\label{sec:many}
+
+\subsection*{The two-dimensional estimate}
+Only the physical systems undergo partial transposition. In particular, the two-dimensional factor of
+\cref{eq:rotate} is untouched. Writing $B=\omega-\Eop$ gives
+\begin{align*}
+ \blockop{}^\Gamma=A\otimes\rho^\Gamma+V\otimes B,\qquad
+ A=U-2V=\begin{pmatrix}0&\sqrt2\\\sqrt2&-1\end{pmatrix},
+ \qquad V=\tfrac13\begin{pmatrix}1&-\sqrt2\\-\sqrt2&2\end{pmatrix}.
+\end{align*}
+We have $H\pm B\ge0$, since $H-B=\Fop+\Eop$ and $H+B=2\omega+\Fop-\Eop$.
+For $L=\operatorname{diag}(1,g)$, the two remaining conditions are
+\begin{align}
+ L-V\pm dA=
+ \begin{pmatrix}
+ 2/3 & \sqrt2(1/3\pm d)\\
+ \sqrt2(1/3\pm d)&g-2/3\mp d
+ \end{pmatrix}\ge0
+ \quad\Longleftrightarrow\quad
+ g\ge 1+3d^2\pm3d \ .\label{eq:schur}
+\end{align}
+Thus $g=1+3d^2+3d$ suffices for both signs. To see explicitly that this implies
+\cref{eq:order}, take $s=\pm1$ and $C=L-V$. Then
+\begin{align*}
+ L\otimes H+s\blockop^\Gamma
+ =V\otimes(H+sB)
+ +\tfrac12\sum_{\nu=\pm1}(C+\nu dA)\otimes(H+s\nu\rho^\Gamma/d)\ge0 .
+\end{align*}
+This argument requires no commutation between the physical operators.
+
+\subsection*{Compression on the index space}
+Write $\Pi_\ell$ for the projection onto $0,1$ strings of weight at most $\ell$ and
+$\ket w=\Pi_\ell\ket u^{\otimes n}/\sqrt b$.
+For $J\subseteq\{1,\ldots,n\}$ let $\ket{e_J}$ denote the tensor product with $\ket v$ on $J$ and $\ket u$
+elsewhere, and let $\xi_J$ have $\tau$ on $J$ and $\rho$ elsewhere. Then
+\begin{align}
+ Z_\ell=\sum_J(-1)^{|J|}|\langle e_J|w\rangle|^2\xi_J,
+ \qquad
+ |\langle e_\varnothing|w\rangle|^2=
+ \frac{|\langle u^{\otimes n}|\Pi_\ell|u^{\otimes n}\rangle|^2}{b}=b \ .\label{eq:compressionexpanded}
+\end{align}
+All the weights sum to one. Thus $\norm{Z_\ell-b\rho^{\otimes n}}_1\le 1-b$, even though $Z_\ell$ may have
+negative eigenvalues. Partial transposition commutes with taking the matrix element because the indices
+are separate from the two laboratories. Applying the two-sided tensor bound of Sec.~\ref{sec:security} to
+\cref{eq:order} gives
+\begin{align*}
+ \pm Z_\ell^\Gamma \le \bra w L^{\otimes n}\ket w H^{\otimes n}
+ \le g^\ell H^{\otimes n} .
+\end{align*}
+Combining \cref{eq:joint,eq:interpolate} gives a finite-block bound for any binary PPT measurement,
+\begin{align}
+ p\le \frac{1-b}{b}+\frac{g^\ell}{b}(1+1/d)^n t^{1-\theta} \ .\label{eq:block}
+\end{align}
+If $\liminf_n -n^{-1}\log t>\rate$, choose $\ell=\lfloor an\rfloor$ with $a$ sufficiently close to $1/3$ from above.
+The binomial tail $1-b$ and the second term in \cref{eq:block} then both decrease exponentially.
+
+\section{One-copy recovery and the comparison measurement}\label{sec:gentlesupp}
+Let $\mathcal D_j$ be trace preserving for either value of $j$. Replacing the decoder used on a wrong
+guess by the correct one can increase the singlet fraction by at most that outcome's probability.
+The effect $\mathcal D_b^\dagger(\Phi_d)$ takes values in $[0,\id]$ and has expectation one on $\sigma_b$.
+The trace-distance variational formula therefore proves \cref{eq:guessmain}. For a product Kraus operator
+$A_i\otimes B_i$ of $\Lambda$, the corresponding Kraus operator of
+$\Gamma_{\rm out}\Lambda\Gamma_{\rm in}$ is $A_i\otimes\overline{B_i}$. The relation extends to channel limits.
+Its adjoint maps $\Phi_d^{\Gamma_{\rm out}}$ to $T_*^{\Gamma_{\rm in}}$ and preserves the interval
+$[-\id/d,\id/d]$. In particular $T_*^\Gamma$ need not be positive. The bound in \cref{eq:onecopyF} uses
+$0\le T_*\le\id$ on $\tau$ and trace-norm duality on the remaining terms. It holds for every deterministic
+LOCC decoder with $d\times d$ output. Row correction alone gives $F=(1+d^{-2})/2$.
+
+Write $x(h)$ for the bit-flip part of $h$. Measuring the row and comparing all corrected pairs in the
+computational basis gives the two effects
+\begin{align}
+ M_0=\sum_j \left(\sum_{h:\,x(h)=x(j)}B_h\right)\otimes\Pj_j,\qquad M_1=\id-M_0 .\label{eq:luders}
+\end{align}
+These are orthogonal projections commuting with both states in \cref{eq:conditional}.
+Consequently $\sum_j M_j\sigma_b M_j=\sigma_b$ for both $b$. To see why the L\"uders
+instrument is nonlocal, fix a product basis vector in the range of $\Pj_j$. Prepare each data register in
+$d^{-1/2}\sum_a\ket a$. Summing over the phase label in $M_0$ projects the data onto the span of
+$\{\ket{a,a+x(j)}\}_a$. Outcome zero has probability $1/d$ and leaves the maximally entangled vector
+$d^{-1/2}\sum_a\ket{a,a+x(j)}$. Even a postselected LOCC outcome cannot do this on a product input.
+\end{document}
